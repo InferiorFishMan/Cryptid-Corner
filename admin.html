@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin – Cryptid Corner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logoCryptidCorner.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/boards.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Logo Box (links back home) -->
+  <div class="logo">
+    <a href="index.html"><img src="assets/CryptidCornerLogo.pixel-4bitcrip.png" alt="Cryptid Corner home"></a>
+  </div>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR (same on every page) ===== -->
+    <nav class="sidebar window" aria-label="Main menu">
+      <div class="window-bar"><h2>Menu</h2></div>
+      <form class="side-search" action="bestiary.html" method="get" role="search">
+        <label for="site-search" class="visually-hidden">Search cryptids or places</label>
+        <input id="site-search" type="search" name="q" placeholder="Cryptid or place…">
+        <button type="submit">Go</button>
+      </form>
+      <ul class="side-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="bestiary.html">Bestiary</a></li>
+        <li><a href="boards.html">Community</a></li>
+        <li><a href="store.html">Shop</a></li>
+      </ul>
+      <ul class="side-links side-links--minor">
+        <li><a href="index.html#info">About Us</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-column">
+      <main class="container window">
+        <div class="window-body">
+
+          <h1 class="page-title">Admin</h1>
+
+          <!-- ===== shown when the visitor isn't logged in as an admin ===== -->
+          <section id="admin-locked" class="section window" hidden>
+            <div class="window-bar"><h2>Admins only</h2></div>
+            <div class="window-body">
+              <p id="locked-text">This page is only for admins.</p>
+              <p><a class="btn" href="account.html?next=admin.html">Log in as an admin</a></p>
+            </div>
+          </section>
+
+          <!-- ===== the admin tools (filled in by js/admin.js) ===== -->
+          <div id="admin-panel" hidden>
+
+            <p class="prototype-note">
+              Changes made here are saved in this browser only, like everything else in this prototype.
+              To change the store or boards for every visitor, edit js/shop-data.js or js/board-data.js.
+            </p>
+
+            <nav class="admin-jump" aria-label="Admin sections">
+              <a href="#admin-reports">Reports</a> · <a href="#admin-store">Store</a> ·
+              <a href="#admin-boards">Boards</a> · <a href="#admin-home">Home page</a> ·
+              <a href="#admin-accounts">Accounts</a>
+            </nav>
+
+            <section id="admin-reports" class="section window">
+              <div class="window-bar"><h2>Reported posts</h2></div>
+              <div class="window-body" id="reports-list"></div>
+            </section>
+
+            <section id="admin-store" class="section window">
+              <div class="window-bar"><h2>Store products</h2></div>
+              <div class="window-body">
+                <ul class="admin-list" id="product-list"></ul>
+
+                <form id="product-form" class="board-form admin-form">
+                  <h3 class="form-title">Add a product</h3>
+                  <label class="form-row">Name
+                    <input name="name" type="text" maxlength="60" required>
+                  </label>
+                  <div class="admin-form-pair">
+                    <label class="form-row">Price ($)
+                      <input name="price" type="number" min="0" max="100000" step="0.01" placeholder="19.99" required>
+                    </label>
+                    <label class="form-row">Starting rating (0 to 5, optional)
+                      <input name="rating" type="number" min="0" max="5" step="0.1" placeholder="0">
+                    </label>
+                  </div>
+                  <label class="form-row">Description
+                    <textarea name="description" rows="3" maxlength="600"></textarea>
+                  </label>
+                  <label class="form-row">Picture (optional)
+                    <input name="picture" type="file" accept="image/*">
+                  </label>
+                  <img class="form-preview" id="product-preview" alt="" hidden>
+                  <label class="form-row">Describe the picture (helps people using screen readers)
+                    <input name="alt" type="text" maxlength="200">
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Add product</button>
+                </form>
+              </div>
+            </section>
+
+            <section id="admin-boards" class="section window">
+              <div class="window-bar"><h2>Boards</h2></div>
+              <div class="window-body">
+                <p class="form-hint">Removing a built-in board hides it (you can bring it back). Removing a board someone made deletes it with its threads.
+                  Threads and comments can also be removed and locked straight from the boards while you're logged in as an admin.</p>
+                <ul class="admin-list" id="board-list"></ul>
+                <h3 class="form-title admin-subtitle">Removed threads</h3>
+                <ul class="admin-list" id="removed-thread-list"></ul>
+              </div>
+            </section>
+
+            <section id="admin-home" class="section window">
+              <div class="window-bar"><h2>Home page</h2></div>
+              <div class="window-body">
+                <form id="announcement-form" class="account-form admin-form">
+                  <label class="form-row">Announcement (shown at the top of the home page)
+                    <textarea name="text" rows="2" maxlength="300" placeholder="e.g. Cryptid Week starts Monday!"></textarea>
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Save announcement</button>
+                  <button class="link-btn" type="button" id="clear-announcement">Remove announcement</button>
+                </form>
+
+                <form id="cotd-form" class="account-form admin-form">
+                  <label class="form-row">Cryptid of the day
+                    <select name="pick" id="cotd-select">
+                      <option value="">Automatic (changes every day)</option>
+                    </select>
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Save</button>
+                </form>
+              </div>
+            </section>
+
+            <section id="admin-accounts" class="section window">
+              <div class="window-bar"><h2>Accounts in this browser</h2></div>
+              <div class="window-body">
+                <ul class="admin-list" id="user-list"></ul>
+              </div>
+            </section>
+
+          </div>
+
+          <noscript><p>Please turn on JavaScript to use the admin page.</p></noscript>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== Java Scripts ===== -->
+  <script src="js/board-data.js"></script>
+  <script src="js/cryptids.js"></script>
+  <script src="js/world-cryptids.js"></script>
+  <script src="js/shop-data.js"></script>
+  <script src="js/local-db.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

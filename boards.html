@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Boards – Cryptid Corner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logoCryptidCorner.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/boards.css">
+</head>
+<body>
+
+  <!-- Logo Box (links back home) -->
+  <div class="logo">
+    <a href="index.html"><img src="assets/CryptidCornerLogo.pixel-4bitcrip.png" alt="Cryptid Corner home"></a>
+  </div>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR (same on every page) ===== -->
+    <nav class="sidebar window" aria-label="Main menu">
+      <div class="window-bar"><h2>Menu</h2></div>
+      <form class="side-search" action="bestiary.html" method="get" role="search">
+        <label for="site-search" class="visually-hidden">Search cryptids or places</label>
+        <input id="site-search" type="search" name="q" placeholder="Cryptid or place…">
+        <button type="submit">Go</button>
+      </form>
+      <ul class="side-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="bestiary.html">Bestiary</a></li>
+        <li><a class="active" aria-current="page" href="boards.html">Community</a></li>
+        <li><a href="store.html">Shop</a></li>
+      </ul>
+      <ul class="side-links side-links--minor">
+        <li><a href="index.html#info">About Us</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-column">
+      <main class="container window">
+        <div class="window-body">
+          <!-- who is logged in (filled by js/boards.js) -->
+          <div id="account-bar" class="account-bar"></div>
+          <!-- all boards / one board / one thread (filled by js/boards.js) -->
+          <div id="board-app"></div>
+          <noscript><p>Please turn on JavaScript to read the boards.</p></noscript>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== Java Scripts ===== -->
+  <script src="js/board-data.js"></script>
+  <script src="js/local-db.js"></script>
+  <script src="js/boards.js"></script>
+
+</body>
+</html>

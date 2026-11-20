@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account – Cryptid Corner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logoCryptidCorner.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/boards.css">
+</head>
+<body>
+
+  <!-- Logo Box (links back home) -->
+  <div class="logo">
+    <a href="index.html"><img src="assets/CryptidCornerLogo.pixel-4bitcrip.png" alt="Cryptid Corner home"></a>
+  </div>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR (same on every page) ===== -->
+    <nav class="sidebar window" aria-label="Main menu">
+      <div class="window-bar"><h2>Menu</h2></div>
+      <form class="side-search" action="bestiary.html" method="get" role="search">
+        <label for="site-search" class="visually-hidden">Search cryptids or places</label>
+        <input id="site-search" type="search" name="q" placeholder="Cryptid or place…">
+        <button type="submit">Go</button>
+      </form>
+      <ul class="side-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="bestiary.html">Bestiary</a></li>
+        <li><a href="boards.html">Community</a></li>
+        <li><a href="store.html">Shop</a></li>
+      </ul>
+      <ul class="side-links side-links--minor">
+        <li><a href="index.html#info">About Us</a></li>
+        <li><a class="active" aria-current="page" href="account.html">Account</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-column">
+      <main class="container window">
+        <div class="window-body">
+
+          <h1 class="page-title" id="account-title">Your account</h1>
+
+          <!-- Shown to everyone: how accounts work in this prototype -->
+          <p class="prototype-note">
+            Accounts are saved only in this browser, so you'll need the same browser to log in again.
+            This is a student prototype: please don't reuse a password you use anywhere else.
+          </p>
+
+          <!-- ===== LOGGED OUT: log in or sign up ===== -->
+          <section id="logged-out" class="section window" hidden>
+            <div class="window-bar">
+              <div class="account-tabs" role="tablist" aria-label="Log in or sign up">
+                <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Log in</button>
+                <button type="button" role="tab" id="tab-signup" aria-controls="panel-signup" aria-selected="false">Sign up</button>
+              </div>
+            </div>
+            <div class="window-body">
+
+              <form id="panel-login" class="account-form" role="tabpanel" aria-labelledby="tab-login">
+                <label class="form-row">Username
+                  <input name="username" type="text" autocomplete="username" required>
+                </label>
+                <label class="form-row">Password
+                  <input name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <p class="form-message" role="alert" hidden></p>
+                <button class="btn" type="submit">Log in</button>
+                <p class="form-hint">No account yet? <button type="button" class="link-btn" data-switch="signup">Sign up</button></p>
+              </form>
+
+              <form id="panel-signup" class="account-form" role="tabpanel" aria-labelledby="tab-signup" hidden>
+                <label class="form-row">Username
+                  <input name="username" type="text" autocomplete="username" maxlength="20" required
+                         aria-describedby="username-help">
+                </label>
+                <p class="form-hint" id="username-help">3 to 20 letters, numbers, _ or -. Other people will see it.</p>
+                <label class="form-row">Password
+                  <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+                </label>
+                <label class="form-row">Repeat password
+                  <input name="repeat" type="password" autocomplete="new-password" minlength="6" required>
+                </label>
+                <label class="form-row">Email (optional)
+                  <input name="email" type="email" autocomplete="email" aria-describedby="email-help">
+                </label>
+                <p class="form-hint" id="email-help">You can also add it later in Settings. You only need your username and password to log in.</p>
+                <p class="form-message" role="alert" hidden></p>
+                <button class="btn" type="submit">Create account</button>
+                <p class="form-hint">Already have one? <button type="button" class="link-btn" data-switch="login">Log in</button></p>
+              </form>
+
+            </div>
+          </section>
+
+          <!-- ===== LOGGED IN: settings ===== -->
+          <div id="logged-in" hidden>
+
+            <section class="section window">
+              <div class="window-bar"><h2>Profile</h2></div>
+              <div class="window-body">
+                <form id="profile-form" class="account-form">
+                  <div class="profile-picture">
+                    <span id="avatar-spot"></span>
+                    <div>
+                      <label class="form-row">Profile picture
+                        <input name="picture" type="file" accept="image/*">
+                      </label>
+                      <button type="button" class="link-btn" id="remove-picture">Remove picture</button>
+                    </div>
+                  </div>
+                  <label class="form-row">About you (optional)
+                    <textarea name="bio" rows="3" maxlength="300" placeholder="e.g. Mothman fan from Ohio"></textarea>
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Save profile</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="section window">
+              <div class="window-bar"><h2>Email</h2></div>
+              <div class="window-body">
+                <form id="email-form" class="account-form">
+                  <label class="form-row">Email address (optional)
+                    <input name="email" type="email" autocomplete="email">
+                  </label>
+                  <p class="form-hint">Leave it empty to remove it. It's never shown to other people.</p>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Save email</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="section window">
+              <div class="window-bar"><h2>Password</h2></div>
+              <div class="window-body">
+                <form id="password-form" class="account-form">
+                  <label class="form-row">Current password
+                    <input name="current" type="password" autocomplete="current-password" required>
+                  </label>
+                  <label class="form-row">New password
+                    <input name="next" type="password" autocomplete="new-password" minlength="6" required>
+                  </label>
+                  <label class="form-row">Repeat new password
+                    <input name="repeat" type="password" autocomplete="new-password" minlength="6" required>
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Change password</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="section window">
+              <div class="window-bar"><h2>Your posts</h2></div>
+              <div class="window-body">
+                <div id="my-posts"></div>
+              </div>
+            </section>
+
+            <section class="section window">
+              <div class="window-bar"><h2>Log out or delete account</h2></div>
+              <div class="window-body">
+                <p class="account-actions">
+                  <button type="button" class="btn" id="log-out">Log out</button>
+                </p>
+                <form id="delete-form" class="account-form">
+                  <p class="form-hint">Deleting your account can't be undone. Your posts stay, shown as written by [deleted].</p>
+                  <label class="form-row">Type your password to delete your account
+                    <input name="password" type="password" autocomplete="current-password" required>
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn btn--danger" type="submit">Delete my account</button>
+                </form>
+              </div>
+            </section>
+
+          </div>
+
+          <noscript><p>Please turn on JavaScript to use accounts.</p></noscript>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== Java Scripts ===== -->
+  <script src="js/board-data.js"></script>
+  <script src="js/local-db.js"></script>
+  <script src="js/account.js"></script>
+
+</body>
+</html>

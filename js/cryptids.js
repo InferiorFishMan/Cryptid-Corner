@@ -79,7 +79,7 @@ const CRYPTIDS = [
     board: "lovelandfrog",
     products: [
       { name: "Waterproof wading boots", note: "for riverbank searches", url: "#", affiliate: true },
-      { name: "Red-light headlamp", note: "keeps your night vision", url: "#", affiliate: false }
+      { name: "Red-light headlamp", note: "keeps your night vision", url: "store.html", affiliate: false }
     ]
   },
 
@@ -132,7 +132,7 @@ const CRYPTIDS = [
     board: "mothman",
     products: [
       { name: "8×42 binoculars", note: "good in low light", url: "#", affiliate: true },
-      { name: "Mothman enamel pin", note: "Cryptid Corner original", url: "#", affiliate: false }
+      { name: "Mothman enamel pin", note: "Cryptid Corner original", url: "store.html", affiliate: false }
     ]
   },
 
@@ -179,7 +179,7 @@ const CRYPTIDS = [
     board: "jerseydevil",
     products: [
       { name: "Plaster footprint casting kit", note: "for strange tracks", url: "#", affiliate: true },
-      { name: "Pine Barrens trail map", note: "stay on public trails", url: "#", affiliate: false }
+      { name: "Pine Barrens trail map", note: "stay on public trails", url: "store.html", affiliate: false }
     ]
   },
 
@@ -226,7 +226,7 @@ const CRYPTIDS = [
     board: "flatwoodsmonster",
     products: [
       { name: "Motion-triggered trail camera", note: "watch a spot overnight", url: "#", affiliate: true },
-      { name: "Flatwoods Monster sticker", note: "Cryptid Corner original", url: "#", affiliate: false }
+      { name: "Flatwoods Monster sticker", note: "Cryptid Corner original", url: "store.html", affiliate: false }
     ]
   }
 ];

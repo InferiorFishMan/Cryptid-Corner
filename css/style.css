@@ -365,3 +365,63 @@ button:focus-visible {
 }
 .kind-tag--cryptid  { background-color: #d9a441; }
 .kind-tag--folklore { background-color: #c9a7ff; }
+
+/* ---------- home: boxes that the floating images are positioned in ---------- */
+.home-stack {
+    position: relative;   /* the floating creatures and confetti use % of this box */
+    display: flow-root;   /* keeps the last box's bottom margin inside, as before */
+}
+
+/* ---------- home: cryptid of the day ---------- */
+/* picture on the left, text beside it: the box keeps the height it had with just the picture */
+.cotd > .window-body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 24px;
+}
+.cotd .card { flex: 0 1 400px; width: 400px; margin: 0; }
+.cotd .card img { object-fit: contain; }   /* any shape of picture, without stretching */
+.cotd-info {
+    flex: 1 1 240px;
+    max-width: 340px;
+    position: relative;
+    z-index: 13;                 /* above the falling confetti (12), so the text stays readable */
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #5e4141;
+    text-align: left;
+}
+.window-body .cotd-place { margin: 0; font-size: 15px; color: #c9b3b3; }
+.window-body .cotd-teaser { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
+.window-body .cotd-note { margin: 8px 0 0; font-size: 13px; color: #c9b3b3; }
+
+/* ---------- home: FAQ ---------- */
+.faq-list details { padding: 10px 0; border-bottom: 1px solid #3a2626; }
+.faq-list details:last-child { border-bottom: 0; }
+.faq-list summary {
+    cursor: pointer;
+    font-size: 19px;
+    font-weight: bold;
+    color: #d9a441;
+}
+.faq-list summary:focus-visible { outline: 2px solid #d9a441; outline-offset: 2px; }
+.faq-list details p { margin: 8px 0 0; line-height: 1.45; }
+
+/* ---------- home: announcement set by an admin (js/announcement.js) ---------- */
+.announcement {
+    margin: 0 0 16px;
+    padding: 10px 16px;
+    border: 1px solid #d9a441;
+    border-left-width: 6px;
+    border-radius: 8px;
+    background-color: #462f2f;
+    color: #efd0d0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+.announcement strong { color: #d9a441; }
+
+/* anything with the "hidden" attribute stays hidden, even if a class gives it a display style */
+[hidden] { display: none !important; }

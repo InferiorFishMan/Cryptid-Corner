@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store – Cryptid Corner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logoCryptidCorner.svg">
+  <!-- the site's shared look first, then the store's own styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+
+  <!-- Logo Box (links back home) -->
+  <div class="logo">
+    <a href="index.html"><img src="assets/CryptidCornerLogo.pixel-4bitcrip.png" alt="Cryptid Corner home"></a>
+  </div>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR (same on every page) ===== -->
+    <nav class="sidebar window" aria-label="Main menu">
+      <div class="window-bar"><h2>Menu</h2></div>
+      <form class="side-search" action="bestiary.html" method="get" role="search">
+        <label for="site-search" class="visually-hidden">Search cryptids or places</label>
+        <input id="site-search" type="search" name="q" placeholder="Cryptid or place…">
+        <button type="submit">Go</button>
+      </form>
+      <ul class="side-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="bestiary.html">Bestiary</a></li>
+        <li><a href="boards.html">Community</a></li>
+        <li><a class="active" aria-current="page" href="store.html">Shop</a></li>
+      </ul>
+      <ul class="side-links side-links--minor">
+        <li><a href="index.html#info">About Us</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+
+    <div class="main-column">
+      <main class="container window">
+        <div class="window-body">
+
+          <h1 class="page-title rgb-text">Cryptid Corner Store</h1>
+
+          <section class="section window">
+            <div class="window-bar"><h2>All Products</h2></div>
+            <div class="window-body">
+
+              <div class="store-controls">
+                <span id="item-count"></span>
+                <label>Sort by
+                  <select id="store-sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: low to high</option>
+                    <option value="price-high">Price: high to low</option>
+                    <option value="rating">Highest rated</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- the tiles are made by js/shop.js from the products in js/shop-data.js.
+                   To add a product, add it there (or use the admin page). -->
+              <div class="product-grid" id="product-grid"></div>
+              <noscript><p>Please turn on JavaScript to see the products.</p></noscript>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+
+  <!-- ===== PRODUCT POPUP: one for all products, filled in by js/shop.js ===== -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-window window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="window-bar">
+        <h2 id="modal-title">Product</h2>
+        <button class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="window-body"></div>
+    </div>
+  </div>
+
+
+  <!-- ===== Java Scripts ===== -->
+  <script src="js/local-db.js"></script>   <!-- products added or removed by an admin -->
+  <script src="js/shop-data.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/main.js"></script>   <!-- the rainbow title, same as on the home page -->
+
+</body>
+</html>

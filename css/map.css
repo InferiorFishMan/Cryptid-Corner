@@ -347,3 +347,28 @@
     .map-card { padding: 4px 8px 8px; }
     .sighting-date { margin-left: 0; }
 }
+
+/* ---------- the Polish chupacabra lurking at the map's right edge ---------- */
+/* Pinned in px from the top (not %), because the page gets taller or shorter as the sightings list is filtered.
+   The map starts about 517px down the column and is about 590px tall, so 720px is a third of the way down it. */
+.dangling-image.chupacabra {
+    position: absolute;
+    top: 720px;
+    left: 100%;
+    transform: translate(-50%, -50%);        /* centered on the edge, half over the map */
+    z-index: 12;
+    pointer-events: none;                    /* clicks go through to the map */
+}
+.dangling-image.chupacabra img {
+    width: 120px;
+    display: block;
+    transform-origin: bottom center;
+    animation: swing 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .dangling-image.chupacabra img { animation: none; }
+}
+/* no room beside the map on small screens */
+@media (max-width: 700px) {
+    .dangling-image.chupacabra { display: none; }
+}

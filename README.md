@@ -21,3 +21,24 @@ Use `--refresh` to ask Wikipedia again for everything.
 
 Wikipedia text is CC BY-SA 4.0 and every picture keeps its own free licence. The bestiary
 pages credit both, so keep those credit lines if you change the page design.
+
+
+## Admin account
+
+`admin.html` is for the built-in `admin` account: it can add or remove store products, remove or
+bring back boards and threads, lock threads, handle reported posts, set a home page announcement,
+pin the cryptid of the day, and remove accounts. While logged in as admin, threads and comments can
+also be removed and locked straight from the boards.
+
+Like the rest of the accounts, this is a prototype: changes are saved only in the browser where
+they were made, and someone using browser developer tools could get past the lock.
+
+The password is never stored in the code, only a scrambled version of it (a salt and a hash in
+`js/local-db.js`, under `BUILT_IN_ACCOUNTS`). To change it for everyone, run this, type the new
+password, and paste the two lines it prints over the old `salt` and `hash`:
+
+```bash
+python3 -c "import hashlib,secrets,getpass; p=getpass.getpass('New admin password: '); s=secrets.token_hex(16); print('salt: \"'+s+'\",'); print('hash: \"'+hashlib.pbkdf2_hmac('sha256',p.encode(),s.encode(),120000,32).hex()+'\"')"
+```
+
+Don't write the password itself in any file in this repository: it's public.
