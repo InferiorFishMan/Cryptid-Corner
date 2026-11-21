@@ -22,7 +22,7 @@ const PRODUCTS = [
     price: 20.99,
     rating: 2,
     ratings: 1,
-    image: "assets/Untitled.png",
+    image: "assets/RMRBugSpray.png",
     alt: "Bigfoot scent",
     description: "A powerful, long-lasting scent that attracts Bigfoots. Perfect for outdoor Bigfoot hunting.",
     reviews: [
