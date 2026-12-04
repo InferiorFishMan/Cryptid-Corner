@@ -42,3 +42,24 @@ python3 -c "import hashlib,secrets,getpass; p=getpass.getpass('New admin passwor
 ```
 
 Don't write the password itself in any file in this repository: it's public.
+
+
+## Publishing store items from the admin page
+
+Products added on `admin.html` can be published to the real site with **Add and publish to
+github.io** (or **Publish to github.io** for items already added in the browser). The page saves
+the picture into `assets/products/` and rewrites `js/shop-data.js` straight on GitHub; GitHub
+Pages shows the change about a minute later. **Remove from site** takes a product off again.
+
+It needs a GitHub token, pasted once into the admin page:
+
+1. On GitHub: Settings → Developer settings → Personal access tokens → **Tokens (classic)** →
+   Generate new token. (Fine-grained tokens can't be used, because the repo belongs to another account.)
+2. Tick only **public_repo** and pick a short expiry.
+3. Paste it into "Publish to github.io" on the admin page and press **Save and test token**.
+
+The token is kept only in that browser (use **Forget token** to remove it) and is only sent to
+GitHub. Anyone who has it can change the repo, so never share it or put it in a file.
+
+Publishing makes commits on GitHub directly, so before pushing from your computer run `git pull`
+first. `js/shop-data.js` must stay plain JSON after `const PRODUCTS = ` for publishing to work.

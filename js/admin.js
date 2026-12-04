@@ -95,32 +95,114 @@
     }
 
     // ---------- store products ----------
-    function drawProducts() {
-        const hidden = LocalDB.site().hiddenProducts;
-        const added = LocalDB.products();
-        const items = [...PRODUCTS.map(p => ({ ...p, builtIn: true })), ...added].map(product => {
-            const item = el("li", undefined, "admin-item");
-            const img = el("img", undefined, "admin-thumb");
-            img.src = product.image || "assets/cryptid-placeholder.svg";
-            img.alt = "";
-            const text = el("div", undefined, "admin-item-text");
-            text.append(el("strong", product.name), el("span", " " + money(product.price), "admin-meta"),
-                el("span", product.builtIn ? "Built-in" : "Added here", "tag tag--plain"));
-            const off = hidden.includes(product.id);
-            if (off) text.append(el("span", "Removed from the store", "tag tag--locked"));
-            const buttons = el("div", undefined, "admin-item-buttons");
-            buttons.append(off
-                ? button("Put back", "btn btn--small", () => act(LocalDB.restoreProduct(product.id)))
-                : button("Remove", "btn btn--small btn--danger", () => {
-                    if (!confirm(`Remove "${product.name}" from the store?` + (product.builtIn ? "" : " This can't be undone."))) return;
-                    act(LocalDB.removeProduct(product.id));
-                }));
-            item.append(img, text, buttons);
-            return item;
-        });
-        $("product-list").replaceChildren(...(items.length ? items : [emptyItem("No products yet.")]));
+    // "On the site" = js/shop-data.js (everyone sees it); "Only in this browser" = added here, not published yet.
+    // After publishing, GitHub Pages needs about a minute before the change shows on github.io.
+    const justPublished = [];          // published in this visit (not in PRODUCTS until the page reloads)
+    const justRemoved = new Set();     // removed from the site in this visit
+    const canPublish = () => Boolean(GitHubPublish.getToken());
+
+    function productRow(product, buttons, tags) {
+        const item = el("li", undefined, "admin-item");
+        const img = el("img", undefined, "admin-thumb");
+        img.src = product.image || "assets/cryptid-placeholder.svg";
+        img.alt = "";
+        const text = el("div", undefined, "admin-item-text");
+        text.append(el("strong", product.name), el("span", " " + money(product.price), "admin-meta"), ...tags);
+        const box = el("div", undefined, "admin-item-buttons");
+        box.append(...buttons);
+        item.append(img, text, box);
+        return item;
     }
 
+    // runs a GitHub action with the buttons switched off, and reports how it went
+    async function publishing(button, work) {
+        const buttons = document.querySelectorAll("#admin-store button");
+        buttons.forEach(b => { b.disabled = true; });
+        const label = button.textContent;
+        button.textContent = "Working…";
+        try {
+            await work();
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            buttons.forEach(b => { b.disabled = false; });
+            button.textContent = label;
+            drawProducts();
+        }
+    }
+
+    function drawProducts() {
+        const hidden = LocalDB.site().hiddenProducts;
+        const onSite = [...PRODUCTS.filter(p => !justPublished.some(j => j.id === p.id)), ...justPublished]
+            .filter(p => !justRemoved.has(p.id));
+        $("product-list").replaceChildren(...(onSite.length ? onSite.map(product => {
+            const fresh = justPublished.includes(product);
+            const off = hidden.includes(product.id);
+            const tags = [];
+            if (fresh) tags.push(el("span", "Just published: live in about a minute", "tag tag--plain"));
+            if (off) tags.push(el("span", "Hidden in this browser", "tag tag--locked"));
+            const buttons = [off
+                ? button("Show here again", "btn btn--small", () => act(LocalDB.restoreProduct(product.id)))
+                : button("Hide in this browser", "btn btn--small", () => act(LocalDB.removeProduct(product.id)))];
+            if (canPublish()) {
+                const remove = button("Remove from site", "btn btn--small btn--danger", () => {
+                    if (!confirm(`Remove "${product.name}" from the real site for everyone?`)) return;
+                    publishing(remove, async () => {
+                        await GitHubPublish.unpublishProduct(product);
+                        justRemoved.add(product.id);
+                        const i = justPublished.indexOf(product);
+                        if (i >= 0) justPublished.splice(i, 1);
+                        alert(`"${product.name}" was removed from the site. github.io updates in about a minute.`);
+                    });
+                });
+                buttons.push(remove);
+            }
+            return productRow(product, buttons, tags);
+        }) : [emptyItem("No products on the site.")]));
+
+        const local = LocalDB.products();
+        $("local-product-list").replaceChildren(...(local.length ? local.map(product => {
+            const buttons = [];
+            if (canPublish()) {
+                const publish = button("Publish to github.io", "btn btn--small", () =>
+                    publishing(publish, async () => {
+                        justPublished.push(await GitHubPublish.publishProduct(product));
+                        LocalDB.removeProduct(product.id);     // it's on the site now, so not here twice
+                    }));
+                buttons.push(publish);
+            }
+            buttons.push(button("Delete", "btn btn--small btn--danger", () => {
+                if (!confirm(`Delete "${product.name}"? It was never published, so it's simply gone.`)) return;
+                act(LocalDB.removeProduct(product.id));
+            }));
+            return productRow(product, buttons, [el("span", "Not published", "tag tag--plain")]);
+        }) : [emptyItem(canPublish() ? "Nothing waiting to be published." : "None. Products added without publishing show up here.")]));
+    }
+
+    // ----- GitHub token -----
+    const githubForm = $("github-form");
+    if (canPublish()) say(githubForm, "A token is saved in this browser. Press the button to test it again.", true);
+    githubForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const typed = githubForm.token.value.trim();
+        if (typed && !GitHubPublish.saveToken(typed)) return say(githubForm, "This browser didn't let the page save the token.");
+        if (!canPublish()) return say(githubForm, "Paste a token first.");
+        githubForm.token.value = "";
+        say(githubForm, "Testing…", true);
+        try {
+            say(githubForm, await GitHubPublish.testToken(), true);
+        } catch (error) {
+            say(githubForm, error.message);
+        }
+        drawProducts();
+    });
+    $("forget-token").addEventListener("click", () => {
+        GitHubPublish.forgetToken();
+        say(githubForm, "Token forgotten. This browser can't publish until you paste one again.", true);
+        drawProducts();
+    });
+
+    // ----- add a product -----
     const productForm = $("product-form");
     let productPicture = "";
     productForm.picture.addEventListener("change", async () => {
@@ -128,7 +210,7 @@
         const file = productForm.picture.files[0];
         if (!file) return;
         try {
-            productPicture = await LocalDB.shrinkImage(file, 600);
+            productPicture = await LocalDB.shrinkImage(file, 800);
             $("product-preview").src = productPicture;
             $("product-preview").hidden = false;
         } catch (error) {
@@ -138,8 +220,10 @@
             say(productForm, error.message);
         }
     });
-    productForm.addEventListener("submit", event => {
+    productForm.addEventListener("submit", async event => {
         event.preventDefault();
+        const publish = !event.submitter || event.submitter.value === "publish";
+        if (publish && !canPublish()) return say(productForm, "To publish, save a GitHub token above first (or add it in this browser only).");
         const result = LocalDB.addProduct({
             // elements.namedItem: "form.name" could mean the form's own name instead of the Name field
             name: productForm.elements.namedItem("name").value, price: productForm.price.value, rating: productForm.rating.value,
@@ -149,8 +233,19 @@
         productForm.reset();
         productPicture = "";
         $("product-preview").hidden = true;
-        say(productForm, `"${result.product.name}" is now in the store.`, true);
-        drawProducts();
+        if (!publish) {
+            say(productForm, `"${result.product.name}" is in the store in this browser only.`, true);
+            return drawProducts();
+        }
+        say(productForm, `Publishing "${result.product.name}"…`, true);
+        await publishing(event.submitter || productForm.querySelector("button"), async () => {
+            justPublished.push(await GitHubPublish.publishProduct(result.product));
+            LocalDB.removeProduct(result.product.id);
+            say(productForm, `"${result.product.name}" is published. It shows on github.io in about a minute.`, true);
+        });
+        if (LocalDB.products().some(p => p.id === result.product.id)) {
+            say(productForm, `Couldn't publish, so "${result.product.name}" is saved in this browser only. Try "Publish to github.io" below.`);
+        }
     });
 
     // ---------- boards ----------

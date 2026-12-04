@@ -77,7 +77,28 @@
             <section id="admin-store" class="section window">
               <div class="window-bar"><h2>Store products</h2></div>
               <div class="window-body">
+
+                <!-- connecting to GitHub, so products can be published for everyone -->
+                <form id="github-form" class="board-form admin-form admin-github">
+                  <h3 class="form-title">Publish to github.io</h3>
+                  <p class="form-hint admin-github-help">
+                    To make products show up on the real site, this page saves them straight into the GitHub repo.
+                    It needs a GitHub token: on <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Cryptid%20Corner%20store" target="_blank" rel="noopener">github.com → Settings → Developer settings → Tokens (classic)</a>,
+                    make a token with only the <strong>public_repo</strong> box ticked and a short expiry, then paste it here.
+                    It's saved in this browser only and only ever sent to GitHub. Anyone with it can change the repo, so don't share it.
+                  </p>
+                  <label class="form-row">GitHub token
+                    <input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…">
+                  </label>
+                  <p class="form-message" role="alert" hidden></p>
+                  <button class="btn" type="submit">Save and test token</button>
+                  <button class="link-btn" type="button" id="forget-token">Forget token</button>
+                </form>
+
+                <h3 class="form-title admin-subtitle">On the site (everyone sees these)</h3>
                 <ul class="admin-list" id="product-list"></ul>
+                <h3 class="form-title admin-subtitle">Only in this browser</h3>
+                <ul class="admin-list" id="local-product-list"></ul>
 
                 <form id="product-form" class="board-form admin-form">
                   <h3 class="form-title">Add a product</h3>
@@ -103,7 +124,8 @@
                     <input name="alt" type="text" maxlength="200">
                   </label>
                   <p class="form-message" role="alert" hidden></p>
-                  <button class="btn" type="submit">Add product</button>
+                  <button class="btn" type="submit" value="publish">Add and publish to github.io</button>
+                  <button class="btn" type="submit" value="local">Add in this browser only</button>
                 </form>
               </div>
             </section>
@@ -166,6 +188,7 @@
   <script src="js/world-cryptids.js"></script>
   <script src="js/shop-data.js"></script>
   <script src="js/local-db.js"></script>
+  <script src="js/github-publish.js"></script>
   <script src="js/admin.js"></script>
 
 </body>
