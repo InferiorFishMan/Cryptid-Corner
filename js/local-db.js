@@ -405,7 +405,18 @@ const LocalDB = (function () {
     const allUsers = () => Object.values(users());
 
     // ---------- pictures ----------
-    // shrinks a picture before saving, because browsers only allow about 5 MB per site
+    // does the picture on this canvas have any see-through pixels?
+    function hasTransparency(ctx, width, height) {
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        for (let i = 3; i < pixels.length; i += 4) {
+            if (pixels[i] < 255) return true;
+        }
+        return false;
+    }
+
+    // shrinks a picture before saving, because browsers only allow about 5 MB per site.
+    // Pictures with a transparent background keep it (saved as WebP, or PNG where a browser
+    // can't make WebP), so cut-out items look right; fully solid pictures are saved as JPEG (smallest).
     function shrinkImage(file, maxSize = 900) {
         return new Promise((resolve, reject) => {
             if (!file || !/^image\//.test(file.type)) return reject(new Error("Please choose a picture file."));
@@ -418,11 +429,22 @@ const LocalDB = (function () {
                 canvas.width = Math.max(1, Math.round(img.width * scale));
                 canvas.height = Math.max(1, Math.round(img.height * scale));
                 const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#ffffff";   // transparent parts become white instead of black
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 URL.revokeObjectURL(url);
-                resolve(canvas.toDataURL("image/jpeg", 0.8));
+                if (hasTransparency(ctx, canvas.width, canvas.height)) {
+                    const webp = canvas.toDataURL("image/webp", 0.85);
+                    // a browser that can't make WebP quietly gives PNG back, which also keeps transparency
+                    return resolve(webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png"));
+                }
+                // no see-through parts: JPEG is smallest (JPEG has no transparency, so paint white behind first)
+                const solid = document.createElement("canvas");
+                solid.width = canvas.width;
+                solid.height = canvas.height;
+                const solidCtx = solid.getContext("2d");
+                solidCtx.fillStyle = "#ffffff";
+                solidCtx.fillRect(0, 0, solid.width, solid.height);
+                solidCtx.drawImage(canvas, 0, 0);
+                resolve(solid.toDataURL("image/jpeg", 0.8));
             };
             img.onerror = () => {
                 URL.revokeObjectURL(url);

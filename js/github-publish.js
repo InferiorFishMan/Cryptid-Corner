@@ -2,7 +2,7 @@
    PUBLISH STORE ITEMS TO GITHUB (admin.html)
    Saves a product straight into the GitHub repo, so it shows on the
    github.io site for everyone (GitHub Pages rebuilds in about a minute):
-     - the picture goes to assets/products/<id>.jpg
+     - the picture goes to assets/products/<id>.webp (.png or .jpg)
      - js/shop-data.js is rewritten with the product added (or removed)
    It needs a GitHub access token, which the admin pastes once. The token
    is kept in that browser only and is only ever sent to api.github.com.
@@ -119,7 +119,9 @@ const GitHubPublish = (function () {
     async function publishProduct(product) {
         let image = product.image || "";
         if (image.startsWith("data:")) {                       // a picture from the computer: upload it first
-            const path = `assets/products/${product.id}.jpg`;
+            // the file ending follows the picture's type, so transparent WebP/PNG pictures stay transparent
+            const type = (image.match(/^data:image\/(\w+)/) || [, "jpeg"])[1];
+            const path = `assets/products/${product.id}.${type === "jpeg" ? "jpg" : type}`;
             const existing = await getFile(path);
             await putFile(path, image.split(",")[1], `Add picture for store item: ${product.name}`, existing && existing.sha);
             image = path;
