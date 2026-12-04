@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/store.css">
 </head>
-<body>
+<body class="store-page">
 
   <!-- Logo Box (links back home) -->
   <div class="logo">
@@ -45,45 +45,34 @@
 
           <h1 class="page-title rgb-text">Cryptid Corner Store</h1>
 
-          <section class="section window">
-            <div class="window-bar"><h2>All Products</h2></div>
-            <div class="window-body">
+          <!-- ===== INVENTORY: tiles on the left, the chosen item on the right =====
+               The tiles are made by js/shop.js from the products in js/shop-data.js.
+               To add a product, add it there (or use the admin page). -->
+          <section class="inventory" aria-label="Products">
 
-              <div class="store-controls">
-                <span id="item-count"></span>
-                <label>Sort by
-                  <select id="store-sort">
-                    <option value="featured">Featured</option>
-                    <option value="price-low">Price: low to high</option>
-                    <option value="price-high">Price: high to low</option>
-                    <option value="rating">Highest rated</option>
-                  </select>
-                </label>
-              </div>
-
-              <!-- the tiles are made by js/shop.js from the products in js/shop-data.js.
-                   To add a product, add it there (or use the admin page). -->
-              <div class="product-grid" id="product-grid"></div>
-              <noscript><p>Please turn on JavaScript to see the products.</p></noscript>
+            <div class="inventory-tabs" role="group" aria-label="Sort products">
+              <button type="button" data-sort="featured" aria-pressed="true">Featured</button>
+              <button type="button" data-sort="price-low">Price ↑</button>
+              <button type="button" data-sort="price-high">Price ↓</button>
+              <button type="button" data-sort="rating">Top rated</button>
             </div>
+
+            <div class="inventory-layout">
+              <div class="inventory-grid-wrap">
+                <p class="inventory-count" id="item-count"></p>
+                <div class="inventory-grid" id="product-grid"></div>
+                <p class="inventory-hint">Tip: use the arrow keys to move between items.</p>
+              </div>
+              <aside class="inventory-detail" id="product-detail" aria-live="polite" aria-label="Chosen item"></aside>
+            </div>
+
+            <noscript><p>Please turn on JavaScript to see the products.</p></noscript>
           </section>
 
         </div>
       </main>
     </div>
 
-  </div>
-
-
-  <!-- ===== PRODUCT POPUP: one for all products, filled in by js/shop.js ===== -->
-  <div class="modal-overlay" id="product-modal">
-    <div class="modal-window window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="window-bar">
-        <h2 id="modal-title">Product</h2>
-        <button class="modal-close" type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="window-body"></div>
-    </div>
   </div>
 
 
