@@ -6,6 +6,8 @@
   <title>Cryptid Corner</title>
   <link rel="icon" type="image/svg+xml" href="assets/logoCryptidCorner.svg">
   <link rel="stylesheet" href="css/style.css">
+  <!-- tells the CSS that JavaScript is on (used to hide the cryptid of the day until it's filled in) -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -56,11 +58,14 @@
             <div class="window-bar">
               <h2 class="rgb-text">Cryptid of the Day</h2>
             </div>
-            <div class="window-body">
-              <a class="card" href="cryptid.html?id=loveland-frog">
-                <img src="assets/Fa77soNXgAAoTNH.pixel-4bit.png" alt="Cryptid of the day">
-                <span>Loveland frog</span>
+            <!-- js/cotd.js fills in today's cryptid; the box stays invisible (but keeps its size,
+                 so the floating creatures don't move) until then, so nothing flashes first -->
+            <div class="window-body cotd-loading">
+              <a class="card" href="bestiary.html">
+                <img alt="">
+                <span>&nbsp;</span>
               </a>
+              <noscript><p class="cotd-teaser">Turn on JavaScript to see today's cryptid, or <a href="bestiary.html">browse the Bestiary</a>.</p></noscript>
             </div>
           </section>
 

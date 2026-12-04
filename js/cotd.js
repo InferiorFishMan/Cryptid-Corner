@@ -7,13 +7,24 @@
      and at least a paragraph of description
    Everyone sees the same cryptid on the same day. Folklore creatures
    aren't used, because the box says "Cryptid".
-   Without JavaScript the box keeps showing the Loveland Frog.
+   The box stays invisible until it's filled in (class "cotd-loading"),
+   so no placeholder flashes first. Without JavaScript it shows a link
+   to the Bestiary instead.
    ===================================================================== */
 
 (function () {
     const box = document.querySelector(".cotd .window-body");
     const card = box && box.querySelector(".card");
-    if (!card || typeof CRYPTIDS === "undefined") return;
+    if (!card) return;
+    const reveal = () => box.classList.remove("cotd-loading");
+
+    // if the creature lists didn't load, show a way to the Bestiary rather than an empty box
+    function fallback() {
+        card.querySelector("img").src = "assets/cryptid-placeholder.svg";
+        card.querySelector("span").textContent = "Browse the Bestiary";
+        reveal();
+    }
+    if (typeof CRYPTIDS === "undefined") return fallback();
 
     const MIN_SUMMARY = 250;   // characters of description a Wikipedia entry needs
     const world = typeof WORLD_CRYPTIDS !== "undefined" ? WORLD_CRYPTIDS : [];
@@ -29,7 +40,7 @@
                 id: w.id, name: w.name, image: w.image.src, alt: w.image.alt, place: w.countries.join(", "), text: w.summary
             }))
     ];
-    if (!choices.length) return;
+    if (!choices.length) return fallback();
 
     // a fixed shuffle (by a number made from each id), so the days don't follow the alphabet
     const number = text => [...text].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
@@ -69,4 +80,5 @@
     info.className = "cotd-info";
     info.append(place, text, note);
     card.after(info);
+    reveal();
 })();

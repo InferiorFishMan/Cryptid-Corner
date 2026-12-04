@@ -425,3 +425,8 @@ button:focus-visible {
 
 /* anything with the "hidden" attribute stays hidden, even if a class gives it a display style */
 [hidden] { display: none !important; }
+
+/* cryptid of the day: invisible (but keeping its size) until js/cotd.js has filled it in,
+   so nothing flashes before today's cryptid. Only when JavaScript is on (class "js" on <html>). */
+.js .cotd-loading { visibility: hidden; }
+html:not(.js) .cotd .card { display: none; }
