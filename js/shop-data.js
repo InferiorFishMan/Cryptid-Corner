@@ -16,5 +16,6 @@
    ===================================================================== */
 
 const PRODUCTS = [
-  {"id":"bigfootscent","name":"Bigfoot Scent","price":20.99,"rating":2,"ratings":1,"image":"assets/RMRBugSpray.png","alt":"Bigfoot scent","description":"A powerful, long-lasting scent that attracts Bigfoots. Perfect for outdoor Bigfoot hunting.","reviews":[{"stars":1,"text":"This stuff stinks!","author":"John Foot"}]}
+  {"id":"bigfootscent","name":"Bigfoot Scent","price":20.99,"rating":2,"ratings":1,"image":"assets/RMRBugSpray.png","alt":"Bigfoot scent","description":"A powerful, long-lasting scent that attracts Bigfoots. Perfect for outdoor Bigfoot hunting.","reviews":[{"stars":1,"text":"This stuff stinks!","author":"John Foot"}]},
+  {"id":"p-mx8qace6y3uea","name":"Goat hoofs","price":15.99,"rating":3.9,"ratings":1,"image":"assets/products/p-mx8qace6y3uea.jpg","alt":"4 goat hoofs aligned","description":"Attracts any carnivoreous cryptids in the area and lures them off their hideouts (works wonders against a chupacabra)","reviews":[]}
 ];
