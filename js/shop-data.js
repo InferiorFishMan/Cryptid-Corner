@@ -17,5 +17,6 @@
 
 const PRODUCTS = [
   {"id":"bigfootscent","name":"Bigfoot Scent","price":20.99,"rating":2,"ratings":1,"image":"assets/RMRBugSpray.png","alt":"Bigfoot scent","description":"A powerful, long-lasting scent that attracts Bigfoots. Perfect for outdoor Bigfoot hunting.","reviews":[{"stars":1,"text":"This stuff stinks!","author":"John Foot"}]},
-  {"id":"idk","name":"idk","price":2000.99,"rating":4.2,"ratings":128,"image":"assets/depositphotos_153432622-stock-photo-stressed-furious-and-confused-man.jpg","alt":"no idea what to put here :/","description":"I don't know what to put here either :/","reviews":[{"stars":5,"text":"I don't know what I bought but I LOVE IT!!","author":"Dude Guy"},{"stars":5,"text":"Best thing that came to my life bro.","author":"Gal Gal"}]}
+  {"id":"idk","name":"idk","price":2000.99,"rating":4.2,"ratings":128,"image":"assets/depositphotos_153432622-stock-photo-stressed-furious-and-confused-man.jpg","alt":"no idea what to put here :/","description":"I don't know what to put here either :/","reviews":[{"stars":5,"text":"I don't know what I bought but I LOVE IT!!","author":"Dude Guy"},{"stars":5,"text":"Best thing that came to my life bro.","author":"Gal Gal"}]},
+  {"id":"p-mx8q0mqrft7ln","name":"test item","price":50,"rating":4,"ratings":1,"image":"assets/products/p-mx8q0mqrft7ln.jpg","alt":"test item","description":"testing","reviews":[]}
 ];
